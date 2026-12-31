@@ -5,7 +5,7 @@
 **Platform:** Android (Flutter)  
 **Package ID:** `com.thiruvila.app`  
 **Latest Release:** `v1.0.0`  
-**Status:** In Progress  
+**Status:** Completed  
 **APK Path:** [`apk/THIRUVILA.apk`](apk/THIRUVILA.apk)
 
 ---
