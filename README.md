@@ -1,124 +1,143 @@
-# code
-
 # THIRUVILA
 
-**Celebrate Every Moment, Plan Every Tradition.**
+**Chest Number:** `1124`  
+**Tagline:** *Celebrate Every Moment, Plan Every Tradition.*  
+**Platform:** Android (Flutter)  
+**Package ID:** `com.thiruvila.app`  
+**Latest Release:** `v1.0.0`  
+**Status:** In Progress  
+**APK Path:** [`apk/THIRUVILA.apk`](apk/THIRUVILA.apk)
+
+---
 
 ## 1. Project Introduction
 
-**THIRUVILA** is a Flutter Android application designed with a traditional Indian aesthetic (deep maroon, royal gold, warm cream, and white) to help individuals and families plan sacred festivals, weddings, and family functions. It organizes event details, checklists, tasks, family members, shopping lists, budgets, guests, and local reminders in a clean, cohesive Material 3 interface.
+**THIRUVILA** is a Flutter Android application designed with a traditional Indian theme (deep maroon, royal gold, warm cream, and white) to help individuals and families organize festivals, weddings, and family functions effortlessly. It combines cultural warmth with practical planning tools in a clean, cohesive Material 3 interface.
 
-## 2. App Identity & Version
+## 2. Project Description
 
-| Property | Value |
-| --- | --- |
-| **App Name** | `THIRUVILA` |
-| **Package / Application ID** | `com.thiruvila.app` |
-| **Namespace** | `com.thiruvila.app` |
-| **Version** | `1.0.0+1` |
-| **Platform** | Android (Flutter & Dart) |
-| **Dart SDK Constraint** | `^3.12.2` |
+Managing Indian festivals and family celebrations involves coordinating rituals, dates, decorations, shopping lists, budgets, guests, and responsibilities across family members. **THIRUVILA** brings all of these activities into one structured mobile workspace—supporting both **English** and **Tamil (`தமிழ்`)** languages and working seamlessly in offline mode as well as with optional **Supabase** authentication.
 
-## 3. Technologies & Dependencies
+## 3. Objectives
 
-- **Flutter** `3.44.5` (stable) & **Dart** `3.12.2`
-- **Material 3** with custom light and dark themes
-- **Direct Dependencies (`pubspec.yaml`)**:
-  - `flutter` (SDK)
-  - `cupertino_icons: ^1.0.8`
-  - `supabase_flutter: ^2.18.6`
-  - `shared_preferences: ^2.5.6`
-- **Dev Dependencies**:
-  - `flutter_test` (SDK)
-  - `flutter_lints: ^6.0.0`
-- **State Management**: Built-in `ChangeNotifier` and `ListenableBuilder` singletons
-- **Android Build**: Gradle Kotlin DSL (`build.gradle.kts`), JDK 17/21, Android SDK `36.1.0`
+- Provide a dedicated, culturally inspired mobile planner for Indian festivals and family functions.
+- Simplify event preparation with checklists, tasks, shopping lists, guest tracking, and budget monitoring.
+- Enable families to coordinate celebrations together by linking family members to shared event plans.
+- Support bilingual accessibility in **English** and **Tamil (`தமிழ்`)**.
+- Ensure reliable Android performance and clean, maintainable Flutter & Dart architecture.
 
-## 4. Implemented Screens & Features
+## 4. Main Features
 
-| Screen | File | Key Implemented Features |
+- **Traditional Indian UI Theme** — Deep maroon (`#5B0F1A`), royal gold (`#C9A227`), warm cream (`#FBF6EC`), and pure white Material 3 design with light and dark modes.
+- **Splash & Onboarding** — Custom-painted lotus/mandala splash screen and a 3-page onboarding flow with **Skip**, **Next**, and **Get Started** navigation.
+- **Authentication (Supabase-Ready)** — Login and Registration with validation, password visibility toggle, and optional Supabase authentication with offline fallback.
+- **Home Dashboard & Bottom Navigation** — Greeting banner, upcoming festivals carousel, quick actions, planning spaces, and state-preserving navigation across **Home**, **Explore**, **My Plans**, and **Profile**.
+- **Explore Festivals** — Search and filter Indian festivals (*Thai Pongal*, *Deepavali*, *Navaratri & Golu*, *Holi*, *Onam*) with rich detail views.
+- **Festival & Special Planners** — General Festival Planner plus dedicated **Thai Pongal** and **Deepavali** planners covering Preparation, Decorations, Food & Sweets, Shopping, and Pooja Arrangements.
+- **Function & Wedding Planners** — Plan birthdays, engagements, baby showers, family events, and full weddings (Venue, Catering, Decoration, Photography, Invitations, Clothing) with budget tracking.
+- **My Plans** — Separate **Upcoming** and **Completed** tabs with category filters plus **View**, **Edit**, and **Delete** options.
+- **Task Management** — Add, edit, delete, and complete tasks with deadlines and priority levels (*High*, *Medium*, *Low*).
+- **Family Management** — Manage family members (name & relationship) and connect them to shared event plans.
+- **Shopping List** — Track items, quantities, estimated prices (`₹`), and *Pending* / *Purchased* status.
+- **Budget & Expenses** — Set an event budget, record categorized expenses, and monitor total budget, spent amount, and remaining balance.
+- **Guest Management** — Track guest names, contact details, RSVP status (*Invited*, *Confirmed*, *Pending*), and total guest count.
+- **Calendar & Reminders** — Interactive date picker displaying event dates, task deadlines, and locally scheduled reminders with permission prompting.
+- **English & Tamil Language Support** — Change language in Settings; preference persists across restarts via `shared_preferences`.
+
+## 5. Application Modules
+
+| Module | Location | Purpose |
 | --- | --- | --- |
-| Splash | `lib/screens/splash_screen.dart` | Deep maroon radial backdrop, custom-painted mandala & lotus emblem, fade/scale animation, tagline, auto-navigation after 2.6s |
-| Onboarding | `lib/screens/onboarding_screen.dart` | 3 pages (Festival Planning, Function Planning, Family Celebrations) with custom illustrations, **Skip**, **Next**, and **Get Started** buttons |
-| Login | `lib/screens/login_screen.dart` | Email/password validation, password visibility toggle, Supabase sign-in with offline preview fallback |
-| Register | `lib/screens/register_screen.dart` | Name, email, and password validation, visibility toggle, Supabase sign-up with metadata |
-| Main Navigation | `lib/screens/main_navigation_screen.dart` | Material 3 `NavigationBar` with `IndexedStack` preserving state across **Home**, **Explore**, **My Plans**, and **Profile** |
-| Home Dashboard | `lib/screens/home_screen.dart` | Personalized greeting banner, Upcoming Festivals carousel, Quick Actions grid, Planning Spaces, and My Plans summary |
-| Explore Festivals | `lib/screens/explore_screen.dart` | Search bar, category filter chips (`All`, `Harvest`, `Lights`, `Devotional`, `Spring`), visual cards for Thai Pongal, Deepavali, Navaratri & Golu, Holi, and Onam |
-| Festival Detail | `lib/screens/festival_detail_screen.dart` | Hero banner, festival description, key traditions, and **Plan `<Festival>`** action |
-| Festival Planner | `lib/screens/festival_planner_screen.dart` | Festival dropdown, date picker, customizable task checklist, notes, saves to `PlansProvider` |
-| Special Pongal & Diwali Planners | `lib/screens/special_festival_planner_screen.dart` | Dedicated presets for **Thai Pongal** & **Deepavali** with 5 sections (*Preparation Tasks*, *Decorations*, *Food & Sweets*, *Shopping*, *Pooja Arrangements*), add/edit/complete/delete tasks, progress bar |
-| Function Planner | `lib/screens/function_planner_screen.dart` | Event type chips (*Birthday*, *Engagement*, *Baby Shower*, *Family Event*), name, date, venue, details, saves and displays function plans |
-| Wedding Planner | `lib/screens/wedding_planner_screen.dart` | Editable title, wedding date, total budget (`₹`), allocated vs. remaining tracking, and 6 sections (*Venue*, *Catering*, *Decoration*, *Photography*, *Invitations*, *Clothing*) |
-| My Plans | `lib/screens/my_plans_screen.dart` | Separate **Upcoming** and **Completed** tabs, category filters, **View** bottom sheet, **Edit** dialog, and **Delete** confirmation |
-| Tasks | `lib/screens/tasks_screen.dart` | Add, edit, delete, and complete tasks with deadline and priority (*High*, *Medium*, *Low*), separate **Pending** and **Completed** tabs |
-| Family Management | `lib/screens/family_management_screen.dart` | Add/edit/remove family members (name & relationship) and connect them to shared event plans |
-| Shopping List | `lib/screens/shopping_list_screen.dart` | Item name, quantity, estimated price (`₹`), **Pending** and **Purchased** tabs, edit/delete actions |
-| Budget & Expenses | `lib/screens/budget_screen.dart` | Set event budget, add categorized expenses, view total budget, spent amount, and remaining balance |
-| Guest Management | `lib/screens/guest_management_screen.dart` | Guest name & contact details, RSVP status tracking (*Invited*, *Confirmed*, *Pending*), live count summary |
-| Calendar & Reminders | `lib/screens/calendar_reminders_screen.dart` | `CalendarDatePicker` displaying event dates & task deadlines, local reminder scheduling with permission dialog |
-| Profile | `lib/screens/profile_screen.dart` | Editable display name, email/offline status, Settings link, About tile, and Sign Out |
-| Settings | `lib/screens/settings_screen.dart` | **English** / **தமிழ் (Tamil)** language switcher (persisted via `SharedPreferences`), notification toggle, and account sign-out |
+| Authentication | `lib/screens/login_screen.dart`, `register_screen.dart` | User sign-in, registration, validation, and Supabase integration |
+| Navigation & Home | `lib/screens/main_navigation_screen.dart`, `home_screen.dart` | Bottom navigation shell and dashboard overview |
+| Explore & Details | `lib/screens/explore_screen.dart`, `festival_detail_screen.dart` | Searchable festival catalog and tradition details |
+| Festival Planning | `lib/screens/festival_planner_screen.dart`, `special_festival_planner_screen.dart` | General planner plus Thai Pongal & Deepavali presets |
+| Function & Wedding Planning | `lib/screens/function_planner_screen.dart`, `wedding_planner_screen.dart` | Function forms and 6-category wedding planner with budget |
+| My Plans | `lib/screens/my_plans_screen.dart` | Upcoming/Completed plan management (View, Edit, Delete) |
+| Tasks | `lib/screens/tasks_screen.dart` | Standalone task manager with priority and deadlines |
+| Family | `lib/screens/family_management_screen.dart` | Family members linked to shared event plans |
+| Shopping | `lib/screens/shopping_list_screen.dart` | Festival & event shopping list with price totals |
+| Budget & Expenses | `lib/screens/budget_screen.dart` | Event budget tracking and categorized expenses |
+| Guests | `lib/screens/guest_management_screen.dart` | Guest list and RSVP count tracking |
+| Calendar & Reminders | `lib/screens/calendar_reminders_screen.dart` | Date-based event/deadline viewer and local reminders |
+| Profile & Settings | `lib/screens/profile_screen.dart`, `settings_screen.dart` | Profile editing, language switcher, notifications, logout |
+| Services | `lib/services/supabase_service.dart`, `notification_service.dart` | Reusable Supabase client & local reminder service |
 
-## 5. Main Folder Structure
+## 6. Technology Stack
+
+- **Framework:** Flutter `3.44.5` (stable)
+- **Language:** Dart `3.12.2` (`sdk: ^3.12.2`)
+- **UI System:** Material 3 (Custom Traditional Indian Theme)
+- **Backend / Auth:** `supabase_flutter: ^2.18.6` (optional, configured via `--dart-define`)
+- **Local Storage:** `shared_preferences: ^2.5.6`
+- **State Management:** Built-in `ChangeNotifier` & `ListenableBuilder`
+- **Platform Build:** Android Gradle Kotlin DSL (`com.thiruvila.app`, SDK `36.1.0`)
+
+## 7. Screenshots
+
+*Screenshots will be added here in an upcoming update.*
+
+## 8. Project Folder Structure
 
 ```text
 THIRUVILA/
 ├── android/                  # Native Android configuration (com.thiruvila.app)
 ├── lib/
 │   ├── main.dart             # App entry point, locale & Supabase initialization
-│   ├── models/               # Expense, FamilyMember, Festival, FestivalPlan, Guest, ShoppingItem, TaskItem
-│   ├── providers/            # Budget, Family, Guests, Locale, Plans, Shopping, Tasks providers
-│   ├── screens/              # All 21 UI screens + screens.dart barrel export
+│   ├── models/               # Data models (Festival, Plan, Task, Family, Shopping, Expense, Guest)
+│   ├── providers/            # ChangeNotifier state providers
+│   ├── screens/              # Application screens & navigation shell
 │   ├── services/             # SupabaseService & NotificationService
 │   ├── theme/                # AppColors, AppTextStyles, AppTheme
 │   ├── utils/                # AppConstants, AppStrings (en/ta), SupabaseConfig
-│   └── widgets/              # Reserved for reusable shared widgets
+│   └── widgets/              # Reusable shared widgets
 ├── test/
-│   └── widget_test.dart      # Navigation smoke test
-├── .env.example              # Safe template for Supabase dart-define variables
-├── .gitignore                # Excludes build artifacts, APKs, keystores, and secrets
-└── pubspec.yaml              # Project metadata and dependencies
+│   └── widget_test.dart      # Widget smoke & navigation tests
+├── .env.example              # Safe template for Supabase environment variables
+├── .gitignore                # Excludes build outputs, APKs, keystores, and secrets
+├── pubspec.yaml              # Project metadata and dependencies
+└── README.md                 # Project documentation
 ```
 
-## 6. App Workflow & Navigation
+## 9. Installation Instructions
 
-```text
-SplashScreen (2.6s)
-  └── OnboardingScreen (3 pages, Skip / Get Started)
-        └── LoginScreen <──> RegisterScreen
-              └── MainNavigationScreen (Bottom Navigation with IndexedStack)
-                    ├── HomeScreen ──────────> FunctionPlannerScreen
-                    ├── ExploreScreen ───────> FestivalDetailScreen
-                    │                            ├── SpecialFestivalPlannerScreen (Pongal / Deepavali)
-                    │                            └── FestivalPlannerScreen (other festivals)
-                    ├── MyPlansScreen ───────> FestivalPlannerScreen (New Plan FAB)
-                    └── ProfileScreen ───────> SettingsScreen
-```
+1. **Install prerequisites:** Flutter SDK (`>= 3.44.x`), Dart SDK (`>= 3.12.x`), and Android Studio / Android SDK.
+2. **Clone the repository:**
+   ```bash
+   git clone https://github.com/shahana25bsccs-design/code.git
+   cd code
+   ```
+3. **Install dependencies:**
+   ```bash
+   flutter pub get
+   ```
 
-## 7. UI Design
+## 10. How to Run the Application
 
-- **Color Palette (`lib/theme/app_colors.dart`)**:
-  - Deep Maroon: `#5B0F1A` (primary), `#3E0810` (dark), `#7D1E2C` (light)
-  - Royal Gold: `#C9A227` (primary), `#E0BD52` (bright), `#9A7612` (dark), `#F5E9C3` (soft)
-  - Warm Cream & White: `#FBF6EC` (background), `#FFFFFF` (cards and inputs)
-- **Typography (`lib/theme/app_text_styles.dart`)**: Serif display font for headings and AppBar titles paired with clean sans-serif body text.
-- **Screenshots**: Not yet added to the repository.
+- **Run in offline mode:**
+  ```bash
+  flutter run
+  ```
+- **Run with Supabase configured (optional):**
+  ```bash
+  flutter run \
+    --dart-define=SUPABASE_URL=https://your-project.supabase.co \
+    --dart-define=SUPABASE_ANON_KEY=your-public-anon-key
+  ```
+- **Verify code quality and tests:**
+  ```bash
+  flutter analyze
+  flutter test
+  ```
 
-## 8. Database & Authentication Details
+## 11. APK Download
 
-- **Authentication**: Implemented via `SupabaseService` (`lib/services/supabase_service.dart`) supporting `signInWithEmail`, `signUpWithEmail`, `resetPassword`, and `signOut`.
-- **Configuration**: Uses compile-time `--dart-define` values (`SUPABASE_URL` and `SUPABASE_ANON_KEY`) read in `lib/utils/supabase_config.dart`. No secret keys or `service_role` tokens are hardcoded or committed.
-- **Offline Fallback**: When Supabase credentials are not provided, the app continues running gracefully in offline preview mode.
-- **Data Storage**: App plans, tasks, family members, shopping items, expenses, guests, and reminders are currently stored in memory via `ChangeNotifier` providers. Language preference (`en` / `ta`) is persisted using `shared_preferences`.
+- **Release:** `v1.0.0`
+- **Download Path:** [Download THIRUVILA.apk](apk/THIRUVILA.apk)
 
-## 9. Testing Results
+*(Ensure `apk/THIRUVILA.apk` is uploaded to the repository path above when publishing the release APK.)*
 
-Verified locally on the complete codebase:
-- `flutter analyze`: **`No issues found!`**
-- `flutter test`: **`All tests passed!`** (`SplashScreen navigates to OnboardingScreen and LoginScreen`)
-
-## 10. APK Build Instructions & Output
+## 12. APK Generation Commands
 
 ```bash
 flutter clean
@@ -126,21 +145,26 @@ flutter pub get
 flutter build apk --release
 ```
 
-- **Verified Release APK**: `build/app/outputs/flutter-apk/app-release.apk`
-- **File Size**: `54,829,073` bytes (`52.3 MB`)
-- **Signing Note**: Release builds currently use the debug keystore for testing (`signingConfigs.getByName("debug")`). Configure a private release keystore before publishing to the Google Play Store.
-- **Windows Note**: `kotlin.incremental=false` is set in `android/gradle.properties` to avoid cross-drive (`C:\` Pub cache vs `D:\` project) Kotlin incremental compilation errors.
+Generated APK location:
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
 
-## 11. Future Improvements
+## 13. Future Enhancements
 
-- Persist plans, tasks, family members, shopping lists, budgets, and guests to Supabase Postgres tables with Row Level Security (RLS).
-- Add native Android scheduled notifications (`flutter_local_notifications`).
-- Wire quick-access buttons from the Home dashboard directly to `TasksScreen`, `FamilyManagementScreen`, `ShoppingListScreen`, `BudgetScreen`, `GuestManagementScreen`, `CalendarRemindersScreen`, and `WeddingPlannerScreen`.
-- Expand Tamil (`ta`) translations across all secondary planner dialogs and sample data.
-- Configure a production release keystore and add app screenshots to this README.
+- Cloud sync of plans, tasks, family members, shopping lists, budgets, and guests to Supabase Postgres with Row Level Security (RLS).
+- Native scheduled Android push/local notifications (`flutter_local_notifications`).
+- Direct quick-action shortcuts from the Home dashboard to all planning modules.
+- Expanded Tamil (`ta`) translations across all secondary dialogs and sample content.
+- Production release keystore signing and Play Store deployment.
 
-## 12. GitHub Repository Information
+## 14. Developer Information
 
-- **Repository**: https://github.com/shahana25bsccs-design/code.git
-- **Default Branch**: `main`
-- **Project Directory**: `THIRUVILA` (`com.thiruvila.app`)
+- **Project Name:** THIRUVILA
+- **Chest Number:** `1124`
+- **Package ID:** `com.thiruvila.app`
+- **GitHub Repository:** https://github.com/shahana25bsccs-design/code.git
+
+## 15. Conclusion
+
+**THIRUVILA** brings tradition and modern convenience together in a clean, well-structured Flutter Android application. With modular code, bilingual support, offline reliability, and optional Supabase integration, it provides a strong foundation for planning every festival and family celebration.
